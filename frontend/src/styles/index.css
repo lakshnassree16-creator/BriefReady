@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orange-primary: #FF6500;
+  --color-orange-bright: #FF7900;
+  --color-orange-deep: #E94B00;
+  --color-near-black: #101014;
+  --color-charcoal: #19191F;
+  --color-warm-white: #FFF8F2;
+  --color-cream: #F5EDE5;
+  --color-secondary-grey: #A9A3A0;
+  --color-border-dark: #353139;
+  --color-success: #4D9B75;
+  --color-warning: #E5A13D;
+  --color-error: #D65C55;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --br-orange: #FF6500;
+  --br-orange-bright: #FF7900;
+  --br-orange-deep: #E94B00;
+  --br-black: #101014;
+  --br-charcoal: #19191F;
+  --br-warm-white: #FFF8F2;
+  --br-cream: #F5EDE5;
+  --br-grey: #A9A3A0;
+  --br-border: #353139;
+  --br-success: #4D9B75;
+  --br-warning: #E5A13D;
+  --br-error: #D65C55;
+}
+
+html,
+body {
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background-color: var(--br-black);
+  color: var(--br-warm-white);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 248, 242, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 248, 242, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.orange-glow {
+  box-shadow: 0 18px 50px -15px rgba(255, 101, 0, 0.45);
+}
+
+.orange-card-glow {
+  box-shadow: 0 24px 60px -20px rgba(255, 101, 0, 0.25);
+}
+
+.warm-surface {
+  background-color: #FFF8F2;
+  color: #101014;
+}
+
+.cream-surface {
+  background-color: #F5EDE5;
+  color: #101014;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353139;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6500;
+}

@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -8,6 +9,8 @@ from pydantic import ValidationError
 from app.core.config import settings
 from app.schemas.brief import BriefResponse, GeminiBriefOutput
 from app.utils.quote_verifier import verify_and_normalize_brief
+
+logger = logging.getLogger(__name__)
 
 
 class GeminiServiceError(Exception):
@@ -160,9 +163,26 @@ async def analyze_with_gemini(raw_request: str) -> BriefResponse:
             raise
         except Exception as exc:
             if attempt < max_attempts and _is_transient_unavailable(exc):
-                await asyncio.sleep(1.5 * attempt)
+                delay = 2.0 * attempt
+                logger.warning(
+                    "Transient Gemini error on attempt %d/%d (model=%s): %s. Retrying in %.1fs.",
+                    attempt,
+                    max_attempts,
+                    model_name,
+                    type(exc).__name__,
+                    delay,
+                )
+                await asyncio.sleep(delay)
                 continue
-            raise _map_gemini_exception(exc, model_name) from exc
+            mapped = _map_gemini_exception(exc, model_name)
+            logger.error(
+                "Gemini analysis failed (code=%s, status=%d, model=%s): %s",
+                mapped.code,
+                mapped.status_code,
+                model_name,
+                mapped.message,
+            )
+            raise mapped from exc
 
     return verify_and_normalize_brief(
         raw_output=raw_output,

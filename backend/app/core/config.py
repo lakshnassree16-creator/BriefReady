@@ -47,6 +47,9 @@ class Settings(BaseSettings):
 
     @property
     def effective_cookie_secure(self) -> bool:
+        if self.effective_cookie_samesite == "none":
+            # Browsers unconditionally reject SameSite=None cookies without Secure.
+            return True
         if self.COOKIE_SECURE is not None:
             return self.COOKIE_SECURE
         return self.is_production
